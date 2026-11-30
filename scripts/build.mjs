@@ -39,7 +39,15 @@ function withIds(items, type) {
     return { ...w, type, id };
   });
 }
-const load = (name, type) => withIds(readJson(path.join(SRC, "data", name + ".json"), {}).items || [], type);
+// "quick add" images become pieces titled from their file names (same rule as the website)
+const prettyName = (src) => String(src).split("/").pop().split("?")[0].replace(/\.[a-z0-9]+$/i, "").replace(/[-_]+/g, " ").trim();
+function expand(d) {
+  const items = d.items || [];
+  const have = new Set(items.map((w) => w.src));
+  const quick = (d.quick || []).filter((x) => x && !have.has(x)).map((src) => ({ src, title: prettyName(src), alt: prettyName(src) }));
+  return items.concat(quick);
+}
+const load = (name, type) => withIds(expand(readJson(path.join(SRC, "data", name + ".json"), {})), type);
 const pieces = [...load("photos", "photo"), ...load("drawings", "drawing"), ...load("musings", "musing")];
 const PAGES = { photo: "photos.html", drawing: "drawings.html", musing: "musings.html" };
 
@@ -173,7 +181,7 @@ function sharePage(w, hasCard) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)} | asitwashere</title>
 <meta name="description" content="${esc(desc)}">
-<meta name="robots" content="noindex">
+<meta name="robots" content="noindex, noai, noimageai">
 <meta property="og:site_name" content="asitwashere">
 <meta property="og:type" content="website">
 <meta property="og:title" content="${esc(title)}">
@@ -269,8 +277,11 @@ const loc = (f) => (f === "index.html" ? "/" : "/" + f);
 fs.writeFileSync(path.join(OUT, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
   PAGE_FILES.map((f) => `  <url><loc>${abs(loc(f))}</loc><lastmod>${today}</lastmod></url>`).join("\n") + `\n</urlset>\n`);
+// robots.txt: search engines and link previews are welcome; AI-training and bulk scrapers are asked to stay out
+const BOTS = ["GPTBot", "ChatGPT-User", "OAI-SearchBot", "ClaudeBot", "Claude-Web", "anthropic-ai", "Google-Extended", "GoogleOther", "Applebot-Extended", "CCBot", "PerplexityBot", "Perplexity-User", "Bytespider", "Amazonbot", "Meta-ExternalAgent", "Meta-ExternalFetcher", "FacebookBot", "cohere-ai", "Diffbot", "ImagesiftBot", "Omgilibot", "Timpibot", "img2dataset", "DataForSeoBot", "PetalBot", "AhrefsBot", "SemrushBot", "MJ12bot", "DotBot", "Scrapy", "YouBot", "AI2Bot", "Webzio", "Kangaroo Bot", "PanguBot", "SBIntuitionsBot"];
 fs.writeFileSync(path.join(OUT, "robots.txt"),
-  `User-agent: *\nAllow: /\nDisallow: /admin/\n` + (siteUrl ? `\nSitemap: ${siteUrl}/sitemap.xml\n` : ""));
+  BOTS.map((b) => `User-agent: ${b}\nDisallow: /\n`).join("\n") +
+  `\nUser-agent: *\nAllow: /\nDisallow: /admin/\n` + (siteUrl ? `\nSitemap: ${siteUrl}/sitemap.xml\n` : ""));
 
 // alt text reminder
 const noAlt = pieces.filter((w) => w.type !== "musing" && !String(w.alt || "").trim());
