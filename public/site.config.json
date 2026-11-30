@@ -1,34 +1,28 @@
 {
   "name": "asitwashere",
-  "tagline": "photographs, drawings, and musings",
-  "email": "asitwashere@gmail.com",
+  "tagline": "photographs, drawings and musings",
+  "email": "",
+  "about": [
+    "replace this with a short paragraph about you and your work.",
+    "a second paragraph is optional. say what you make, what you care about, and how people can reach you."
+  ],
+  "substack": {
+    "handle": "",
+    "feedUrl": ""
+  },
+  "instagram": {
+    "handle": "",
+    "photoPosts": [],
+    "drawingPosts": [],
+    "feedUrl": "",
+    "photoTag": "",
+    "drawingTag": ""
+  },
   "protect": true,
-  "siteUrl": "asitwashere.netlify.app",
+  "siteUrl": "https://asitwashere.netlify.app",
   "previewArt": true,
   "analytics": {
     "provider": "none",
     "id": ""
-  },
-  "about": [
-    "working across multiple mediums, the practice traces what moves through both city and self. fleeting urban moments are caught mid-breath; dense constellations of ink turn feeling into texture; language lingers like a shadow—quiet, persistent, resonant. each work becomes a way of holding what would otherwise vanish, mapping the pulse of the everyday with deliberate intensity."
-  ],
-  "substack": {
-    "handle": "asitwashere",
-    "feedUrl": ""
-  },
-  "instagram": {
-    "handle": "asitwashere",
-    "photoPosts": [
-      "https://www.instagram.com/p/Dei9l3FSZvC/?mdxt=MXNqdmc5NHdqeTltYw==",
-      "https://www.instagram.com/p/DTOnCyeEhZ6/?srtk=MWd4M2llc2Iza2JkMA==",
-      "https://www.instagram.com/p/DTAOdhAkrjT/?mdxt=eHZkc2tvNHNjbWIy",
-      "https://www.instagram.com/p/DS1H9ejkkAp/?cplk=MXNyODA4MDNrOHc2"
-    ],
-    "drawingPosts": [
-      "https://www.instagram.com/p/DbpDV4rpMus/?rpxt=a2RtcWhhNzRua2M=",
-      "https://www.instagram.com/p/DbaGe0BRSgr/?obrf=d3k5cGE2cGcyazFi",
-      "https://www.instagram.com/p/DbFJWlSR8FX/?vrfl=N3NsMjlhZnA4NXhm",
-      "https://www.instagram.com/p/Da4QHTIRp6i/?dlrf=MWloY2U2cTBvbzBucg=="
-    ]
   }
 }
