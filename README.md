@@ -75,6 +75,23 @@ when someone shares a photograph, drawing or musing, chat apps and social sites 
 - **404 page:** `404.html`.
 - **broken links:** `npm run build` ends with a link check and lists anything broken (missing images, bad page links). it warns but never blocks a deploy.
 - **contact form:** checks name, email and message before sending, with messages next to each field.
-- **spam:** a hidden trap field, a minimum time on the page, and netlify's built-in spam filtering. to add a captcha later, turn on reCAPTCHA in netlify's form settings.
+- **spam:** a hidden trap field and netlify's built-in spam filtering. to add a captcha later, turn on reCAPTCHA in netlify's form settings.
 - **analytics:** in settings → *visitor counting*: plausible, goatcounter (no cookies) or google analytics. off by default, and skipped for visitors with do not track.
 - **one call to action:** the home page has a single "get in touch" button; the about page's send button is the only other main action.
+
+## anti-scraping
+- `robots.txt` asks ai-training crawlers and bulk scrapers (gptbot, claudebot, google-extended, ccbot, bytespider and others) to stay out. search engines and link previews are still welcome.
+- every page says `noai, noimageai`, and the site sends the same header plus a `tdm-reservation` notice (`.well-known/tdmrep.json`).
+- `netlify/edge-functions/guard.js` turns away known scraping tools and ai crawlers with a 403, and blocks other websites from embedding your original image files.
+- this only stops bots that identify themselves honestly. it can't stop screenshots or a determined person. uploading ~2000px web copies is still your best protection.
+
+## less uploading
+
+- **substack** already updates by itself: the musings page lists your latest posts from your substack feed. nothing to upload.
+- **instagram, automatic:** make a free feed at behold.so, then paste its JSON feed address into settings → instagram → *automatic feed address*. your latest 9 posts show as a grid linking to instagram. optionally set a hashtag per page (e.g. `#photography`, `#drawing`) so each page only shows matching posts. if no feed address is set, the pasted post links are used instead.
+- **quick add:** in photographs and drawings, *quick add* lets you pick or drop a whole batch of images at once. each becomes a piece titled from its file name (`golden-hour.jpg` → "golden hour"). use the main list when you want a custom title, year or description.
+
+**if substack posts don't show:** open the musings page, press F12 and look at the console for a line starting "substack:". it says why (for example, substack refused the feed). the site tries your rss feed first and substack's post list second. for a custom domain, put the full feed address (e.g. https://yourdomain.com/feed) in settings → substack → feed address.
+
+## fonts
+the site uses helvetica (falling back to arial) for everything, and newsreader (included in `public/fonts/`) for captions and long reading text.
