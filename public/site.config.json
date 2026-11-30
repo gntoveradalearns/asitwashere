@@ -1,28 +1,28 @@
 {
   "name": "asitwashere",
-  "tagline": "photographs, drawings and musings",
+  "tagline": "photographs, drawings, and musings",
   "email": "",
-  "about": [
-    "replace this with a short paragraph about you and your work.",
-    "a second paragraph is optional. say what you make, what you care about, and how people can reach you."
-  ],
-  "substack": {
-    "handle": "",
-    "feedUrl": ""
-  },
-  "instagram": {
-    "handle": "",
-    "photoPosts": [],
-    "drawingPosts": [],
-    "feedUrl": "",
-    "photoTag": "",
-    "drawingTag": ""
-  },
   "protect": true,
   "siteUrl": "https://asitwashere.netlify.app",
   "previewArt": true,
   "analytics": {
     "provider": "none",
     "id": ""
+  },
+  "about": [
+    "replace this with a short paragraph about you and your work.",
+    "a second paragraph is optional. say what you make, what you care about, and how people can reach you."
+  ],
+  "substack": {
+    "handle": "asitwashere",
+    "feedUrl": ""
+  },
+  "instagram": {
+    "handle": "asitwashere",
+    "feedUrl": "",
+    "photoTag": "",
+    "drawingTag": "",
+    "photoPosts": [],
+    "drawingPosts": []
   }
 }
