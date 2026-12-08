@@ -1,16 +1,10 @@
 {
   "items": [
     {
-      "title": "sample piece one",
+      "title": "welcome aboard",
       "year": "2026",
-      "excerpt": "replace this with the opening line of something you wrote.",
-      "body": "replace this with the full text of your piece. each string in this list becomes one paragraph.\n\nadd as many paragraphs as you need."
-    },
-    {
-      "title": "sample piece two",
-      "year": "2025",
-      "excerpt": "a second placeholder, so you can see how a list of pieces looks.",
-      "body": "delete these samples and add your own in public/data/works.json."
+      "excerpt": "we are happy to have you\n\nmay you find purpose in your work...",
+      "body": "we are happy to have you\n\nmay you find purpose in your work\nmay you find kinship in your colleagues\nmay you find a home in this institution\n\nsign where pointed\nreceive what was offered\nappreciate the opportunity\n\nego, qui laboravi, testimonium fero\n\nsa ngalan ng pagtanggap,\nnawa'y lagi kang may bagong tatanggapin\nsa ngalan ng paglago,\nnawa'y hindi ka mawalan ng papalitan\n\nmay your time here be meaningful\nmay your contribution be remembered\n\namen"
     }
   ]
 }
